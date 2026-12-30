@@ -81,10 +81,11 @@ const frames = shots.map((p, i) => {
   strip.append(b); return b;
 });
 const place = (dx = 0) => { const f = frames[shown]; strip.style.transform = `translateX(${stage.clientWidth / 2 - f.offsetLeft - f.offsetWidth / 2 + dx}px)`; };
+const words = box => { const p = shots[shown]; box.replaceChildren(el('span', '', p.caption)); if (p.note) box.append(el('span', 'extra', p.note)); };
 const show = i => {
   shown = (i + shots.length) % shots.length;
   frames.forEach((f, n) => { f.classList.toggle('now', n === shown); f.tabIndex = n === shown ? 0 : -1; });
-  $('caption').textContent = shots[shown].caption; $('num').textContent = `${shown + 1} of ${shots.length}`; place();
+  words($('caption')); $('num').textContent = `${shown + 1} of ${shots.length}`; place();
   if ($('viewer').open) fillViewer();
 };
 const stop = () => { clearInterval(auto); auto = 0; $('auto').textContent = 'Play'; };
@@ -98,7 +99,7 @@ addEventListener('pointermove', e => { if (x0 === null) return; dx = e.clientX -
 const drop = () => { if (x0 === null) return; x0 = null; strip.classList.remove('drag'); show(shown + (dx < -45 ? 1 : dx > 45 ? -1 : 0)); };
 addEventListener('pointerup', drop); addEventListener('pointercancel', drop);
 new ResizeObserver(() => { strip.classList.add('drag'); place(); strip.offsetWidth; strip.classList.remove('drag'); }).observe(stage);
-const fillViewer = () => { $('vImg').src = shots[shown].src; $('vImg').alt = shots[shown].caption; $('vCap').textContent = shots[shown].caption; };
+const fillViewer = () => { $('vImg').src = shots[shown].src; $('vImg').alt = shots[shown].caption; words($('vCap')); };
 const view = () => { fillViewer(); $('viewer').showModal(); };
 $('vPrev').onclick = () => show(shown - 1); $('vNext').onclick = () => show(shown + 1); $('vClose').onclick = () => $('viewer').close();
 $('viewer').onclick = e => { if (e.target === $('viewer')) $('viewer').close(); };

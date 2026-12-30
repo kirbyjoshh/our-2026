@@ -6,16 +6,17 @@ window.SCRAPBOOK = {
   // Shown on the label of the record
   cover: 'photos/record-label.jpg',
   // One line per photo, in order. pos moves the crop up or down; wide is for landscape photos.
+  // note is an optional second line under the caption.
   photos: [
     { src: 'photos/cafe-pout.jpg', caption: 'Your best pout, right beside me' },
-    { src: 'photos/white-shirts.jpg', caption: 'The night before you left' },
-    { src: 'photos/side-by-side.jpg', caption: 'The day you left the Philippines', pos: '45%' },
+    { src: 'photos/side-by-side.jpg', caption: 'Your pretty smile, leaning on me', note: 'The day you left the Philippines', pos: '45%' },
+    { src: 'photos/white-shirts.jpg', caption: 'White shirts, soft pillows, and us', note: 'The night before you left' },
     { src: 'photos/la-union-mirror.jpg', caption: 'Mirror selfie at San Juan Hostel, La Union' },
     { src: 'photos/beach.jpg', caption: 'Sun, waves, and a kiss coming my way' },
     { src: 'photos/matcha.jpg', caption: 'Two iced matchas and your sweet smile', pos: '90%' },
     { src: 'photos/fried-chicken.jpg', caption: 'Fried chicken, fries, and that laugh', pos: '60%' },
-    { src: 'photos/dinner.jpg', caption: 'Our anniversary date' },
-    { src: 'photos/bouquet.jpg', caption: 'Our anniversary date' },
+    { src: 'photos/dinner.jpg', caption: 'A table full of food, and you', note: 'Our anniversary date' },
+    { src: 'photos/bouquet.jpg', caption: 'You and a big bouquet of flowers', note: 'Our anniversary date' },
     { src: 'photos/chin-on-hand.jpg', caption: 'Chin on your hand, pouting at me' },
     { src: 'photos/portrait.jpg', caption: 'Just the two of us', wide: true }
   ],

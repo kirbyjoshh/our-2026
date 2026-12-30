@@ -63,7 +63,7 @@ body:not(.sealed) #open{display:none}body:not(.sealed) #read{display:inline-bloc
 .letter .date{text-align:center;margin-top:1.4em}
 
 /* Photobooth slideshow */
-.booth{padding:clamp(28px,4vw,44px) 0;text-align:center;--h:min(46vh,430px)}
+.booth{padding:clamp(28px,4vw,44px) 0;text-align:center;--h:min(44vh,430px)}
 .booth h2{font-size:clamp(32px,4vw,42px)}
 .booth h2 svg{width:.95em;vertical-align:-.12em;fill:none;stroke:var(--rose);stroke-width:3;stroke-linecap:round}
 .window{overflow:hidden;margin:16px 0 12px;background:var(--deep);touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
@@ -73,7 +73,9 @@ body:not(.sealed) #open{display:none}body:not(.sealed) #read{display:inline-bloc
 .print.wide{height:auto;width:min(calc(var(--h)*1.5),80vw);aspect-ratio:3/2}
 .print img{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(1);transition:filter 1.4s .25s}
 .print.now{opacity:1;transform:none}.now img{filter:none}
-#caption{padding:0 20px;color:var(--plum);min-height:1.25em;text-wrap:balance}
+#caption{padding:0 20px;color:var(--plum);min-height:2.5em;display:grid;align-content:center;text-wrap:balance}
+#caption span,#vCap span{display:block}
+.extra{color:var(--rose)}
 .tools{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px}
 .round{width:46px;height:46px;border:0;border-radius:50%;background:var(--blush);display:grid;place-content:center}.round:hover{background:var(--rose);color:var(--paper)}
 .round svg{width:22px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
@@ -132,7 +134,7 @@ dialog .skinny{margin:12px}
 
 @media(max-width:760px){
  .card{--r:6px}
- #caption{font-size:23px;min-height:2.5em;display:grid;align-content:center}
+ #caption{font-size:23px}
  .two,.song{grid-template-columns:minmax(0,1fr);gap:28px}
  .record{width:min(72vw,280px)}.song{text-align:center}
  .sky{grid-template-columns:minmax(0,1fr);gap:16px}
