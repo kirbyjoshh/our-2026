@@ -15,7 +15,7 @@ const litPath = (p, r) => {
   return `M0 ${-r}A${r} ${r} 0 0 ${waxing ? 1 : 0} 0 ${r}A${Math.abs(k) * r} ${r} 0 0 ${waxing === (k > 0) ? 0 : 1} 0 ${-r}Z`;
 };
 const craters = [[-38, -30, 20], [14, -52, 12], [30, -8, 24], [-20, 28, 15], [22, 46, 17], [-58, 14, 9], [60, 30, 8], [-6, -10, 7], [-34, 60, 10], [52, -44, 9]];
-const moonArt = (p, r, id) => `<defs><clipPath id="${id}"><path d="${litPath(p, r)}"/></clipPath></defs><circle r="${r}" fill="#ffffff1c"/><g clip-path="url(#${id})"><circle r="${r}" fill="#fff"/>${craters.map(([x, y, c]) => `<circle cx="${x * r / 100}" cy="${y * r / 100}" r="${c * r / 100}" fill="#f3d3f0"/>`).join('')}</g>`;
+const moonArt = (p, r, id) => `<defs><clipPath id="${id}"><path d="${litPath(p, r)}"/></clipPath></defs><circle r="${r}" fill="#ffffff1c"/><g clip-path="url(#${id})"><circle r="${r}" fill="#f7eee5"/>${craters.map(([x, y, c]) => `<circle cx="${x * r / 100}" cy="${y * r / 100}" r="${c * r / 100}" fill="#e6cbc4"/>`).join('')}</g>`;
 
 /* Envelope */
 $('open').onclick = () => { document.body.classList.remove('sealed'); book.focus({ preventScroll: true }); };
@@ -114,14 +114,14 @@ const draw = () => {
   const tall = w < 620, pad = tall ? 26 : 44, cw = tall ? w / 12 : (w - pad) / 31, ch = tall ? 18 : Math.min(cw * 1.2, 34);
   const h = tall ? pad + 31 * ch : 12 * ch, q = devicePixelRatio || 1, c = cal.getContext('2d');
   G = { tall, pad, cw, ch }; cal.style.height = h + 'px'; cal.width = w * q; cal.height = h * q; c.scale(q, q);
-  c.font = '14px Figtree,sans-serif'; c.fillStyle = '#fbb6dd'; c.textBaseline = 'middle'; c.textAlign = tall ? 'center' : 'left';
+  c.font = '14px Figtree,sans-serif'; c.fillStyle = '#ddaead'; c.textBaseline = 'middle'; c.textAlign = tall ? 'center' : 'left';
   for (let m = 0; m < 12; m++) { const t = new Date(2026, m).toLocaleDateString('en-US', { month: 'short' }); tall ? c.fillText(w < 380 ? t[0] : t, m * cw + cw / 2, 10) : c.fillText(t, 0, m * ch + ch / 2); }
   const r = Math.min(cw, ch) * .36;
   nights.forEach((d, i) => {
     const [x, y] = spot(d); c.save(); c.translate(x, y);
     c.fillStyle = '#ffffff26'; c.beginPath(); c.arc(0, 0, r, 0, 7); c.fill();
-    c.fillStyle = '#fff'; c.fill(new Path2D(litPath(phaseOf(d), r)));
-    if (special(d) || i === picked) { c.strokeStyle = i === picked ? '#fff' : '#ff6fb0'; c.lineWidth = 2; c.beginPath(); c.arc(0, 0, r + 2.5, 0, 7); c.stroke(); }
+    c.fillStyle = '#f7eee5'; c.fill(new Path2D(litPath(phaseOf(d), r)));
+    if (special(d) || i === picked) { c.strokeStyle = i === picked ? '#f7eee5' : '#ddaead'; c.lineWidth = 2; c.beginPath(); c.arc(0, 0, r + 2.5, 0, 7); c.stroke(); }
     c.restore();
   });
 };
@@ -189,7 +189,7 @@ $('record').onclick = $('mini').onclick = toggle;
 /* Fireworks */
 const sky = $('sky'), ctx = sky.getContext('2d'); let sparks = [], running = false;
 const burst = () => {
-  const x = sky.width * (.12 + Math.random() * .76), y = sky.height * (.1 + Math.random() * .45), color = ['#fff', '#fbb6dd', '#ff6fb0'][Math.floor(Math.random() * 3)], q = devicePixelRatio || 1;
+  const x = sky.width * (.12 + Math.random() * .76), y = sky.height * (.1 + Math.random() * .45), color = ['#f7eee5', '#ddaead', '#ddaead'][Math.floor(Math.random() * 3)], q = devicePixelRatio || 1;
   for (let i = 0; i < 70; i++) { const a = Math.random() * 6.283, v = (1 + Math.random() * 4) * q; sparks.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1, color, q }); }
   if (!running) { running = true; requestAnimationFrame(frame); }
 };
