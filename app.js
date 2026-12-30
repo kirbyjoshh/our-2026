@@ -32,7 +32,7 @@ const mark = () => {
   pages.forEach((p, n) => p.inert = n !== i);
   if (pages[i].classList.contains('end') && over()) launch(5);
   if (pages[i].contains($('letter'))) write();
-  if (pages[i].contains($('window'))) $('window').classList.add('in');
+  if (pages[i].contains(stage)) { stage.classList.add('in'); if (!calm) start(); } else if (auto) stop();
 };
 book.addEventListener('scroll', mark, { passive: true });
 $('prev').onclick = () => go(at - 1);
@@ -72,27 +72,37 @@ const tick = () => {
   fill($('countdown'), [[Math.floor(s / 86400), 'day'], [Math.floor(s / 3600) % 24, 'hour'], [Math.floor(s / 60) % 60, 'minute'], [s % 60, 'second']]);
 };
 
-/* Photos */
-const shots = S.photos; let shown = 0;
-const view = i => {
-  shown = (i + shots.length) % shots.length; const p = shots[shown];
-  $('vImg').src = p.src; $('vImg').alt = p.caption || 'Photo of us'; $('vCap').textContent = p.caption || '';
-  $('photos').children[shown].classList.add('seen');
-  if (!$('viewer').open) $('viewer').showModal();
-};
-shots.forEach((p, i) => {
-  const b = el('button', 'print'), s = el('span', 'shot'), img = el('img');
-  img.src = p.src; img.alt = p.caption || 'Photo of us'; img.loading = 'lazy'; s.append(img);
-  b.append(s, el('span', 'skinny', p.caption)); if (p.date) b.append(el('time', '', longDate(day(p.date))));
-  b.onclick = () => b.classList.contains('seen') ? view(i) : b.classList.add('seen');
-  $('photos').append(b);
+/* Photo slideshow: one long strip slides through the frame */
+const shots = S.photos, strip = $('photos'), stage = $('window'); let shown = 0, auto = 0;
+const frames = shots.map((p, i) => {
+  const b = el('button', 'print' + (p.wide ? ' wide' : '')), img = el('img');
+  img.src = p.src; img.alt = p.caption; img.draggable = false; if (p.pos) img.style.objectPosition = `50% ${p.pos}`;
+  b.append(img); b.setAttribute('aria-label', p.caption); b.onclick = () => { if (dragged) return; stop(); i === shown ? view() : show(i); };
+  strip.append(b); return b;
 });
-if (!shots.length) for (let i = 0; i < S.emptyFrames; i++) {
-  const d = el('div', 'print empty'); d.append(el('span', 'shot', 'Photo goes here'), el('span', 'skinny', 'Your caption')); $('photos').append(d);
-}
-$('vPrev').onclick = () => view(shown - 1); $('vNext').onclick = () => view(shown + 1); $('vClose').onclick = () => $('viewer').close();
+const place = (dx = 0) => { const f = frames[shown]; strip.style.transform = `translateX(${stage.clientWidth / 2 - f.offsetLeft - f.offsetWidth / 2 + dx}px)`; };
+const show = i => {
+  shown = (i + shots.length) % shots.length;
+  frames.forEach((f, n) => { f.classList.toggle('now', n === shown); f.tabIndex = n === shown ? 0 : -1; });
+  $('caption').textContent = shots[shown].caption; $('num').textContent = `${shown + 1} of ${shots.length}`; place();
+  if ($('viewer').open) fillViewer();
+};
+const stop = () => { clearInterval(auto); auto = 0; $('auto').textContent = 'Play'; };
+const start = () => { clearInterval(auto); auto = setInterval(() => show(shown + 1), 4200); $('auto').textContent = 'Pause'; };
+$('auto').onclick = () => auto ? stop() : (show(shown + 1), start());
+$('pPrev').onclick = () => { stop(); show(shown - 1); }; $('pNext').onclick = () => { stop(); show(shown + 1); };
+stage.closest('.booth').addEventListener('keydown', e => { const k = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (k) { e.preventDefault(); e.stopPropagation(); stop(); show(shown + k); } });
+let x0 = null, dx = 0, dragged = false;
+stage.onpointerdown = e => { x0 = e.clientX; dx = 0; dragged = false; };
+addEventListener('pointermove', e => { if (x0 === null) return; dx = e.clientX - x0; if (Math.abs(dx) > 8) { dragged = true; stop(); strip.classList.add('drag'); place(dx); } });
+const drop = () => { if (x0 === null) return; x0 = null; strip.classList.remove('drag'); show(shown + (dx < -45 ? 1 : dx > 45 ? -1 : 0)); };
+addEventListener('pointerup', drop); addEventListener('pointercancel', drop);
+new ResizeObserver(() => { strip.classList.add('drag'); place(); strip.offsetWidth; strip.classList.remove('drag'); }).observe(stage);
+const fillViewer = () => { $('vImg').src = shots[shown].src; $('vImg').alt = shots[shown].caption; $('vCap').textContent = shots[shown].caption; };
+const view = () => { fillViewer(); $('viewer').showModal(); };
+$('vPrev').onclick = () => show(shown - 1); $('vNext').onclick = () => show(shown + 1); $('vClose').onclick = () => $('viewer').close();
 $('viewer').onclick = e => { if (e.target === $('viewer')) $('viewer').close(); };
-$('viewer').onkeydown = e => { if (e.key === 'ArrowLeft') view(shown - 1); if (e.key === 'ArrowRight') view(shown + 1); };
+$('viewer').onkeydown = e => { if (e.key === 'ArrowLeft') show(shown - 1); if (e.key === 'ArrowRight') show(shown + 1); };
 
 /* 365 moons */
 const cal = $('cal'), nights = Array.from({ length: 365 }, (_, i) => new Date(2026, 0, 1 + i));
@@ -193,7 +203,7 @@ const launch = n => { if (calm) return; sky.width = sky.clientWidth * devicePixe
 $('fire').onclick = () => launch(6);
 
 /* Go */
-wishMoon(); pick(picked); mark(); tick(); setInterval(tick, 1000);
+wishMoon(); pick(picked); show(0); stop(); mark(); tick(); setInterval(tick, 1000);
 new ResizeObserver(draw).observe(cal);
 let w0 = book.clientWidth;
 addEventListener('resize', () => { if (book.clientWidth !== w0) { w0 = book.clientWidth; book.scrollTo({ left: at * w0, behavior: 'instant' }); } });

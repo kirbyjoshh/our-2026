@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kirby and Irish, 2026</title>
-<meta name="claude:search" content="An interactive year-end digital scrapbook and love letter for a couple, Kirby and Irish, looking back on 2026. A purple envelope with a pink wax seal opens to a stamp-edged card, a letter that types itself, a photobooth strip, a vinyl record that plays their song, a relationship counter, moon phases, wishes and a countdown to 2027.">
+<meta name="claude:search" content="An interactive year-end digital scrapbook and love letter for a couple, Kirby and Irish, looking back on 2026. A purple envelope with a pink wax seal opens to a stamp-edged card, a letter that types itself, a photobooth slideshow, a vinyl record that plays their song, a relationship counter, moon phases, wishes and a countdown to 2027.">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#5b2a9d">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%235b2a9d'/><circle cx='16' cy='16' r='9' fill='%23ff6fb0'/></svg>">
@@ -40,8 +40,9 @@
     <div class="wrap">
       <div class="card booth">
         <h2 class="skinny">Kirby + Irish = <svg viewBox="0 0 40 36" role="img" aria-label="love"><path d="M20 33C8 24 3 17 4 10 6 2 16 2 20 11 25 1 36 3 36 12c0 8-7 14-17 22"/></svg></h2>
-        <div class="machine"><div class="slot" aria-hidden="true"></div><div class="window" id="window"><div id="photos" class="strip"></div></div></div>
-        <p class="hint">Tap a photo to bring its colors back</p>
+        <div class="window" id="window"><div id="photos" class="strip"></div></div>
+        <p class="skinny" id="caption" aria-live="polite"></p>
+        <div class="tools"><button class="round" id="pPrev" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span id="num"></span><button class="round" id="pNext" aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><button class="btn" id="auto">Pause</button></div>
       </div>
     </div>
   </section>

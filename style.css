@@ -62,23 +62,23 @@ body:not(.sealed) #open{display:none}body:not(.sealed) #read{display:inline-bloc
 .letter .rest{opacity:0}
 .letter .date{text-align:center;margin-top:1.4em}
 
-/* Photobooth */
-.booth{padding-inline:clamp(22px,4vw,48px)}
-.booth h2{text-align:center;font-size:clamp(32px,4vw,42px)}
+/* Photobooth slideshow */
+.booth{padding:clamp(28px,4vw,44px) 0;text-align:center;--h:min(46vh,430px)}
+.booth h2{font-size:clamp(32px,4vw,42px)}
 .booth h2 svg{width:.95em;vertical-align:-.12em;fill:none;stroke:var(--hot);stroke-width:3;stroke-linecap:round}
-.machine{display:flex;align-items:center;margin:22px 0 14px}
-.slot{flex:none;width:34px;height:330px;border-radius:7px;background:linear-gradient(90deg,#8d8799,#f3f0f8 35%,#b5aec2 60%,#e3deeb);box-shadow:0 0 0 1px #7a7388,inset -12px 0 0 -4px #2a2433;position:relative;z-index:1}
-.window{flex:1;overflow:auto hidden;margin-left:-10px;scrollbar-width:thin;scrollbar-color:var(--purple) transparent;overscroll-behavior-x:contain}
-.strip{display:flex;gap:12px;width:max-content;padding:14px 26px 12px;background:var(--purple);transform:translateX(-101%)}
-.in .strip{transform:none;transition:transform 3.4s steps(26)}
-.print{flex:none;width:218px;border:0;background:none;padding:0;color:#fff;text-align:center}
-.shot{display:block;aspect-ratio:.94;background:var(--deep);overflow:hidden}
-.shot img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.08);transition:filter 1.2s}
-.seen .shot img{filter:none}
-.empty .shot{display:grid;place-content:center;background:#7b4cc0;font-size:16px}
-.print .skinny{display:block;font-size:23px;margin-top:6px;min-height:29px}
-.print time{display:block;font-size:14px;color:var(--pink)}
-.hint{text-align:center;font-size:16px}
+.window{overflow:hidden;margin:16px 0 12px;background:var(--deep);touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.strip{display:flex;align-items:center;gap:14px;width:max-content;height:calc(var(--h) + 32px);position:relative;transition:transform .9s cubic-bezier(.3,.8,.25,1)}
+.strip.drag{transition:none}
+.print{flex:none;height:var(--h);aspect-ratio:3/4;padding:0;border:0;background:var(--deep);overflow:hidden;opacity:.55;transform:scale(.88);transition:transform .9s,opacity .9s}
+.print.wide{height:auto;width:min(calc(var(--h)*1.5),80vw);aspect-ratio:3/2}
+.print img{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(1);transition:filter 1.4s .25s}
+.print.now{opacity:1;transform:none}.now img{filter:none}
+#caption{padding:0 20px;color:var(--purple);min-height:1.25em;text-wrap:balance}
+.tools{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px}
+.round{width:46px;height:46px;border:0;border-radius:50%;background:var(--pink);display:grid;place-content:center}.round:hover{background:var(--hot)}
+.round svg{width:22px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+#num{min-width:74px;font-variant-numeric:tabular-nums}
+.tools .btn{margin-left:8px;min-width:96px;background:var(--purple);color:#fff}
 
 /* Record */
 .song{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(24px,5vw,64px);align-items:center}
@@ -132,13 +132,9 @@ dialog .skinny{margin:12px}
 
 @media(max-width:760px){
  .card{--r:6px}
+ #caption{font-size:23px;min-height:2.5em;display:grid;align-content:center}
  .two,.song{grid-template-columns:minmax(0,1fr);gap:28px}
  .record{width:min(72vw,280px)}.song{text-align:center}
- /* On a phone the strip prints downward, like a real booth */
- .machine{flex-direction:column;margin-top:18px}
- .slot{width:min(78vw,280px);height:28px;background:linear-gradient(#8d8799,#f3f0f8 35%,#b5aec2 60%,#e3deeb);box-shadow:0 0 0 1px #7a7388,inset 0 -11px 0 -4px #2a2433}
- .window{flex:none;overflow:hidden;margin:-8px 0 0}
- .strip{flex-direction:column;padding:22px 14px 18px;transform:translateY(-101%)}
  .sky{grid-template-columns:minmax(0,1fr);gap:16px}
  .night{order:-1;display:flex;align-items:center;gap:16px;text-align:left}.night svg{width:84px;flex:none}.night strong{font-size:21px;margin:0 0 2px}
  .fill svg{width:190px}.wishes .two{gap:18px}

@@ -3,13 +3,22 @@ window.SCRAPBOOK = {
   her: 'Irish',
   him: 'Kirby',
   since: '2023-03-25',
-  // Shown on the label of the record, e.g. 'photos/cover.jpg'
-  cover: '',
-  // One line per photo, in order:
-  // { src: 'photos/2026-02-valentines.jpg', date: '2026-02-14', caption: 'Our Valentine\'s call' },
-  photos: [],
-  // Empty frames shown while there are no photos yet. Set to 0 to hide them.
-  emptyFrames: 6,
+  // Shown on the label of the record
+  cover: 'photos/record-label.jpg',
+  // One line per photo, in order. pos moves the crop up or down; wide is for landscape photos.
+  photos: [
+    { src: 'photos/cafe-pout.jpg', caption: 'Your best pout, right beside me' },
+    { src: 'photos/side-by-side.jpg', caption: 'Your pretty smile, leaning on me', pos: '45%' },
+    { src: 'photos/white-shirts.jpg', caption: 'White shirts, soft pillows, and us' },
+    { src: 'photos/la-union-mirror.jpg', caption: 'Mirror selfie at San Juan Hostel, La Union' },
+    { src: 'photos/beach.jpg', caption: 'Sun, waves, and a kiss coming my way' },
+    { src: 'photos/matcha.jpg', caption: 'Two iced matchas and your sweet smile', pos: '90%' },
+    { src: 'photos/fried-chicken.jpg', caption: 'Fried chicken, fries, and that laugh', pos: '60%' },
+    { src: 'photos/dinner.jpg', caption: 'A table full of food, and you' },
+    { src: 'photos/bouquet.jpg', caption: 'You and a big bouquet of flowers' },
+    { src: 'photos/chin-on-hand.jpg', caption: 'Chin on your hand, pouting at me' },
+    { src: 'photos/portrait.jpg', caption: 'Just the two of us', wide: true }
+  ],
   wishes: [
     'Irish, may your life grow even more successful.',
     'May every dream we have of being together come true.',
